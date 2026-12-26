@@ -1,0 +1,12 @@
+.git
+.env
+.env.*
+!.env.example
+node_modules
+**/node_modules
+**/dist
+**/coverage
+**/*.tsbuildinfo
+apps/client/android
+apps/client/ios
+*.log

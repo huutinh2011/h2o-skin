@@ -1,0 +1,17 @@
+{
+  "name": "dermacare-platform",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "dev": "corepack pnpm --parallel --filter @dermacare/shared --filter @dermacare/api --filter @dermacare/client dev",
+    "build": "corepack pnpm -r build",
+    "build:web": "corepack pnpm --filter @dermacare/client build",
+    "android:sync": "corepack pnpm --filter @dermacare/client cap:sync:android",
+    "ios:sync": "corepack pnpm --filter @dermacare/client cap:sync:ios",
+    "api:dev": "corepack pnpm --filter @dermacare/api dev",
+    "client:dev": "corepack pnpm --filter @dermacare/client dev",
+    "test": "corepack pnpm --filter @dermacare/api test",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down"
+  }
+}
