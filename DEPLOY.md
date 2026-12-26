@@ -18,7 +18,7 @@ Tạo **Web Service** từ repository `huutinh2011/h2o-skin`, branch `main`, run
 - Build command:
 
   ```sh
-  corepack enable && corepack pnpm install --frozen-lockfile && corepack pnpm --filter @dermacare/shared build && corepack pnpm --filter @dermacare/api build
+  corepack enable && corepack pnpm install --frozen-lockfile --prod=false && corepack pnpm --filter @dermacare/shared build && corepack pnpm --filter @dermacare/api build
   ```
 
 - Start command:
