@@ -27,6 +27,8 @@ docker compose -f docker-compose.demo.yml up --build -d
 
 API được proxy cùng origin qua `/api`, vì vậy không cần publish cổng 4000 ra Internet. Giao diện Docker mặc định có nhãn cảnh báo demo; MongoDB, Redis và MinIO chỉ dùng trong local stack, MinIO được publish loopback để ảnh ký URL dùng được trên máy đó. `docker-compose.demo.yml` là cấu hình chạy thử/self-host, không phải cấu hình production tuân thủ y tế. Chỉ đưa dữ liệu tổng hợp/giả lập vào bản demo; không dùng hồ sơ, ảnh lâm sàng hoặc thông tin bệnh nhân thật. Không commit `.env`, backup MongoDB, ảnh hoặc database dump vào GitHub.
 
+Muốn có URL dùng thử miễn phí qua Cloudflare Pages, Render, MongoDB Atlas và Cloudflare R2, xem [DEPLOY.md](./DEPLOY.md). Cần tự tạo tài khoản/dịch vụ và nhập secrets trong dashboard nhà cung cấp; không gửi secret trong chat.
+
 Để nạp dữ liệu demo vào database trống, đặt `SEED_DEMO=YES` và `SEED_OWNER_PASSWORD` (tối thiểu 12 ký tự) rồi chạy `corepack pnpm --filter @dermacare/api seed` trên máy có thể truy cập MongoDB. Lệnh dừng nếu database có dữ liệu; không xóa collections. Docker demo có thể seed bằng `docker compose -f docker-compose.demo.yml exec -e SEED_DEMO=YES -e SEED_OWNER_PASSWORD="your-unique-long-password" api node apps/api/dist/scripts/seed.js`. Email mặc định của chủ cơ sở demo là `owner@h2oskin.local`; seed script chỉ tạo dữ liệu minh họa.
 
 Để chạy trên domain miễn phí, cần cấu hình hosting HTTPS, MongoDB Atlas và S3-compatible private bucket với endpoint công khai đã xác thực; free tier có thể ngủ, giới hạn tài nguyên hoặc mất dữ liệu/không có SLA. Tạo `JWT_ACCESS_SECRET` riêng dài ít nhất 32 ký tự; production API từ chối khởi động nếu thiếu secret/database và không dùng credential MinIO mặc định.
